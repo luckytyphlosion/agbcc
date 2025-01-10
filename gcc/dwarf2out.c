@@ -7288,9 +7288,9 @@ gen_compile_unit_die (main_input_filename)
   add_name_attribute (comp_unit_die, main_input_filename);
 
   if (wd != NULL) {
-    if (strlen(wd) < 240 && strncmp("/mnt/", wd, 5) == 0) {
-        strcpy(wsl_fixed_wd, "/cygdrive/");
-        strcpy(wsl_fixed_wd + 10, wd + 5);
+    if (strlen(wd) < 235 && strncmp("/home/", wd, 6) == 0) {
+        strcpy(wsl_fixed_wd, "\\\\wsl$\\Ubuntu");
+        strcpy(wsl_fixed_wd + 13, wd);
         add_AT_string (comp_unit_die, DW_AT_comp_dir, wsl_fixed_wd);
     } else {
         add_AT_string (comp_unit_die, DW_AT_comp_dir, wd);
