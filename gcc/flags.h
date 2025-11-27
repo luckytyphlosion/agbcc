@@ -457,3 +457,14 @@ extern int flag_fixed_debug_line_info;
 
 /* Nonzero if prologue bug should be fixed.  */
 extern int flag_prologue_bugfix;
+
+enum windows_terminals
+{
+    WINDOWS_TERMINAL_UNKNOWN = 0,
+    WINDOWS_TERMINAL_WSL = 1,
+    WINDOWS_TERMINAL_MSYS2 = 2,
+    WINDOWS_TERMINAL_CYGWIN = 3
+};
+
+/* Flag to fix source inlining on non-cygwin for Windows platforms. */
+extern int flag_windows_terminal;

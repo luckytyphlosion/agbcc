@@ -591,6 +591,9 @@ int flag_fixed_debug_line_info = 0;
 /* Fix prologue bug in new compiler.  */
 int flag_prologue_bugfix = 0;
 
+/* Fix source inlining on non-cygwin. */
+int flag_windows_terminal = 0;
+
 typedef struct
 {
     char *string;
@@ -3788,8 +3791,23 @@ main(int argc, char **argv)
                     fix_register(&p[10], 0, 1);
                 else if (!strncmp(p, "call-saved-", 11))
                     fix_register(&p[11], 0, 0);
-                else
+                else if (!strncmp(p, "windows-terminal-", 17)) {
+                    if (flag_windows_terminal) {
+                        warning("only one windows terminal can be specified.");
+                    } else {
+                        if (!strcmp(&p[17], "wsl")) {
+                            flag_windows_terminal = WINDOWS_TERMINAL_WSL;
+                        } else if (!strcmp(&p[17], "msys2")) {
+                            flag_windows_terminal = WINDOWS_TERMINAL_MSYS2;
+                        } else if (!strcmp(&p[17], "cygwin")) {
+                            flag_windows_terminal = WINDOWS_TERMINAL_CYGWIN;
+                        } else {
+                            warning("unknown windows terminal provided (must be one of wsl, msys2, or cygwin.");
+                        }
+                    }
+                } else {
                     error("Invalid option `%s'", argv[i]);
+                }
             }
             else if (str[0] == 'O')
             {
